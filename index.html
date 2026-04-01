@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxe-Ride | Premium Car Accessories</title>
+    <style>
+        :root {
+            --bg-cream: #FDFCF5; 
+            --header-bg: #1B3629; 
+            --accent-green: #A3B18A; 
+            --text-dark: #333333;
+            --white: #FFFFFF;
+            --shadow: 0 4px 6px rgba(0,0,0,0.05);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth; /* Enables smooth scrolling for the navigation */
+        }
+
+        body {
+            background-color: var(--bg-cream);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: var(--header-bg);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .brand-logo {
+            height: 50px; 
+            width: auto;
+            border-radius: 4px;
+            background-color: var(--white); /* Helps logo stand out if image breaks */
+        }
+
+        .brand-name {
+            color: var(--white);
+            font-weight: 700;
+            font-size: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--white);
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        nav a:hover {
+            color: var(--accent-green);
+        }
+
+        /* Generic Section Styling */
+        .section-padding {
+            padding: 60px 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            color: var(--header-bg);
+            margin-bottom: 40px;
+            font-weight: 600;
+        }
+
+        /* Hero Section */
+        .hero {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            padding: 30px 5%;
+        }
+
+        .hero-card {
+            background-color: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .hero-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .hero-img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            background-color: #e0e0e0;
+        }
+
+        .hero-title {
+            position: absolute;
+            bottom: 15px;
+            left: 15px;
+            background: rgba(255,255,255,0.9);
+            padding: 5px 15px;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            color: var(--header-bg);
+            font-weight: 700;
+        }
+
+        /* Products Section */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .product-card {
+            background-color: var(--white);
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid rgba(163, 177, 138, 0.3);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .product-card:hover {
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            transform: translateY(-5px);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            background-color: #e0e0e0;
+        }
+
+        .product-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 5px;
+        }
+
+        .product-price {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--header-bg);
+            margin-bottom: 15px;
+        }
+
+        .wa-button {
+            background-color: var(--accent-green);
+            color: var(--header-bg);
+            border: none;
+            padding: 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: 600;
+            width: 100%;
+            transition: var(--transition);
+        }
+
+        .wa-button:hover {
+            background-color: var(--header-bg);
+            color: var(--white);
+        }
+
+        /* About Us Section */
+        .about-content {
+            background-color: var(--white);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+            border-top: 5px solid var(--accent-green);
+        }
+
+        .about-content p {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+
+        /* Contact Us Section */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            background-color: var(--white);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+
+        .contact-info h3 {
+            color: var(--header-bg);
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        .contact-info p {
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-family: inherit;
+        }
+
+        .contact-form textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .submit-btn {
+            background-color: var(--header-bg);
+            color: var(--white);
+            border: none;
+            padding: 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .submit-btn:hover {
+            background-color: var(--accent-green);
+            color: var(--header-bg);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--header-bg);
+            color: var(--white);
+            text-align: center;
+            padding: 40px 5%;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero { grid-template-columns: 1fr; }
+            .hero-img { height: 250px; }
+            .contact-container { grid-template-columns: 1fr; }
+            nav ul { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="brand">
+            <img src="luxeride-logo.jpeg" alt="Luxe-Ride Logo" class="brand-logo" onerror="this.style.display='none'">
+            <span class="brand-name">Luxe-Ride</span>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#home">HOME</a></li>
+                <li><a href="#products">PRODUCTS</a></li>
+                <li><a href="#about">ABOUT US</a></li>
+                <li><a href="#contact">CONTACT</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS4EwXWnXG3FjJJt2W75rtw00qkZ8w-TBIpZQ&s" alt="Premium Interiors" class="hero-img">
+            <span class="hero-title">Premium Interiors</span>
+        </div>
+        <div class="hero-card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRu1XnivmrPCW_zU6VqYVsPt3Z6yjMM9cRlQw&s" alt="Car Wraps" class="hero-img">
+            <span class="hero-title">Car Wraps</span>
+        </div>
+        <div class="hero-card">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSGkI02PIv6N0WKKT-OIOvu-ckuKLRIJmT8eQ&s" alt="Alloy Wheels" class="hero-img">
+            <span class="hero-title">Exterior Styling</span>
+        </div>
+    </section>
+
+    <section id="products" class="section-padding">
+        <h2 class="section-title">The Collection</h2>
+        <div class="product-grid" id="productGrid">
+            </div>
+    </section>
+
+    <section id="about" class="section-padding" style="background-color: var(--accent-green);">
+        <h2 class="section-title" style="color: var(--white);">About Luxe-Ride</h2>
+        <div class="about-content">
+            <p>Welcome to <strong>Luxe-Ride</strong>, your ultimate destination for premium car accessories. We believe that driving is more than just transportation; it's an experience. That's why we curate only the highest quality interior and exterior enhancements for your vehicle.</p>
+            <p>Founded with a passion for automotive excellence, our mission is to provide stylish, durable, and functional accessories that elevate your daily commute. From custom-fit leather seating to ambient lighting, we bring luxury directly to your garage.</p>
+        </div>
+    </section>
+
+    <section id="contact" class="section-padding">
+        <h2 class="section-title">Get in Touch</h2>
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>Contact Information</h3>
+                <p><strong>Email:</strong> luxeride0@gmail.com</p>
+                <p><strong>Phone:</strong> +91 9878150808</p>
+                <p><strong>Address:</strong> Sector 15, Panchkula, India</p>
+                <br>
+                <h3>Business Hours</h3>
+                <p>Monday - Friday: 9:00 AM - 6:00 PM</p>
+                <p>Saturday: 10:00 AM - 4:00 PM</p>
+            </div>
+            
+            <form class="contact-form" onsubmit="event.preventDefault(); alert('Thank you for reaching out! We will contact you soon.');">
+                <input type="text" placeholder="Your Full Name" required>
+                <input type="email" placeholder="Your Email Address" required>
+                <input type="text" placeholder="Subject" required>
+                <textarea placeholder="Write your message here..." required></textarea>
+                <button type="submit" class="submit-btn">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <h2>Luxe-Ride</h2>
+        <p style="margin-top: 10px; opacity: 0.7;">© 2026 Luxe-Ride Car Accessories. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        // Set your WhatsApp number here (include country code, no + or spaces)
+        const myWhatsAppNumber = "+919878150808"; 
+
+        // Product Database with INR Prices and clean image URLs
+        const products = [
+            { id: 1, name: "Car Seat Cover" , price: "₹4,499", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTK77TpIQRIDEjVNjlr5na0MNU-GaivQ75xaQ&s" },
+            { id: 2, name: "HD Dashboard Camera", price: "₹3,999", img: "https://m.media-amazon.com/images/I/41su+ulxsNL._AC_UF1000,1000_QL80_.jpg" },
+            { id: 3, name: "Carbon Fiber Steering Cover", price: "₹1,250", img: "https://m.media-amazon.com/images/I/71w7ucd-oBL.jpg" },
+            { id: 4, name: "LED Ambient Lighting Kit", price: "₹2,100", img: "https://m.media-amazon.com/images/I/61bpvXPv-JL._AC_UF1000,1000_QL80_.jpg" },
+            { id: 5, name: "Luxury Perfume Diffuser", price: "₹850", img: "https://m.media-amazon.com/images/I/71NDRQuHGjL._AC_UF894,1000_QL80_.jpg" },
+            { id: 6, name: "Wireless Charging Phone Mount", price: "₹1,400", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRRr43mO5MuArWRFRoNuUSWJxW1775U5g6-Xg&s" },
+            { id: 7, name: "All-Weather Floor Mats", price: "₹2,800", img: "https://m.media-amazon.com/images/I/61o1BArFcvL._AC_UF1000,1000_QL80_.jpg" },
+            { id: 8, name: "Smart Key Fob Cover", price: "₹450", img: "https://rukminim2.flixcart.com/image/480/640/xif0q/vehicle-key-cover/s/k/x/premium-grey-metal-alloy-key-cover-compitable-with-swift-ertiga-original-imah46ksqxcn3tfh.jpeg?q=90" },
+            { id: 9, name: "Ceramic Coating Detail Kit", price: "₹1,850", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTwKiVLzdL8hmxf607J8zRNWAKklzX_2ZqLXA&s" },
+            { id: 10, name: "Sporty Wheel Caps", price: "₹950", img: "https://m.media-amazon.com/images/I/61O8ayn+rfL._AC_UF1000,1000_QL80_.jpg" }
+        ];
+
+        function renderProducts() {
+            const grid = document.getElementById('productGrid');
+            
+            products.forEach(product => {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                
+                card.innerHTML = `
+                    <img src="${product.img}" alt="${product.name}" class="product-image" loading="lazy">
+                    <div>
+                        <h3 class="product-name">${product.name}</h3>
+                        <p class="product-price">${product.price}</p>
+                    </div>
+                    <button class="wa-button" onclick="buyOnWhatsApp('${product.name}', '${product.price}', '${product.img}')">
+                        Order via WhatsApp
+                    </button>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function buyOnWhatsApp(name, price, imgUrl) {
+            const message = `Hello Luxe-Ride! I'm interested in:\n\n*Product:* ${name}\n*Price:* ${price}\n*Image:* ${imgUrl}`;
+            const encodedMessage = encodeURIComponent(message);
+            window.open(`https://wa.me/${myWhatsAppNumber}?text=${encodedMessage}`, '_blank');
+        }
+
+        window.onload = renderProducts;
+    </script>
+</body>
+</html>
